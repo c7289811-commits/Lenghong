@@ -1,0 +1,45 @@
+:root{--bg:#faf6f1;--surface:#fff;--alt:#f3ece3;--espresso:#2c1810;--accent:#a45d33;--accent2:#8a4b26;--soft:#fdf4eb;--ok:#1f7a4c;--okbg:#e7f6ee;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--border:#e7ddd1;--text:#221712;--muted:#6f5e53}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 'Kantumruy Pro',system-ui,sans-serif}
+.hidden{display:none!important}
+h1,h2,h3{margin:0 0 10px;line-height:1.4}h2{font-size:20px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#fff}
+input[type=checkbox]{width:auto}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 2px}
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:7px 14px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.primary:hover{background:var(--accent2)}
+button.danger{color:var(--bad);border-color:#f0c4c4}button:disabled{opacity:.5;cursor:default}
+header{background:var(--espresso);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header b{font-size:17px}header .sp{flex:1}
+header select{width:auto;color:var(--text)}header button{background:transparent;color:#fff;border-color:#ffffff55}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--alt)}
+nav button{white-space:nowrap;border-radius:99px}nav button.on{background:var(--espresso);color:#fff}
+main{padding:16px;max-width:1200px;margin:auto}
+.auth{max-width:380px;margin:6vh auto;padding:24px}.auth button{width:100%;margin-top:12px}
+.auth a{color:var(--accent);cursor:pointer;display:inline-block;margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.prod{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;overflow:hidden;cursor:pointer;text-align:left}
+.prod img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--alt)}
+.prod div{padding:8px 10px}.prod.off{opacity:.45;cursor:default}
+.shop{display:grid;gap:16px;grid-template-columns:1fr 320px;align-items:start}
+@media(max-width:800px){.shop{grid-template-columns:1fr}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chips button.on{background:var(--accent);color:#fff}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.line{border-bottom:1px dashed var(--border);padding:8px 0}
+.muted{color:var(--muted);font-size:13px}.total{font-size:20px;font-weight:700}
+.tag{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--warnbg);color:var(--warn)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;white-space:nowrap}
+th{background:var(--alt);font-size:13px}td.wrap{white-space:normal;min-width:180px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:16px}
+.kpis .card b{display:block;font-size:24px}
+.bar{height:10px;background:var(--accent);border-radius:6px}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px;z-index:20}
+.modal>.card{width:min(440px,100%);max-height:90vh;overflow:auto}
+.modal img.qr{display:block;max-width:240px;margin:10px auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--espresso);color:#fff;padding:10px 18px;border-radius:10px;z-index:30;max-width:90vw}
+@media print{body *{visibility:hidden}.modal,.modal *{visibility:visible}.modal{position:absolute;background:#fff}.modal button{display:none}}
